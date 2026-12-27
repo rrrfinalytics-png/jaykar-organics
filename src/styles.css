@@ -71,7 +71,7 @@ a {
 }
 
 .logo--large {
-  width: min(78%, 340px);
+  width: min(92%, 460px);
   height: auto;
 }
 
@@ -464,6 +464,7 @@ a {
     opacity: 0;
     transform: translateY(10px);
   }
+
   to {
     opacity: 1;
     transform: none;
@@ -871,6 +872,7 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
