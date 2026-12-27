@@ -3,7 +3,12 @@ import type { CSSProperties } from 'react';
 import type { Product } from '../types';
 import { assetUrl } from '../utils/assets';
 import { formatPrice } from '../utils/format';
-import { buildOrderMessage, buildWhatsAppLink, type OrderDetails } from '../utils/whatsapp';
+import {
+  buildOrderMessage,
+  buildWhatsAppLink,
+  type CustomerDetails,
+  type OrderDetails,
+} from '../utils/whatsapp';
 import { OrderDialog } from './OrderDialog';
 import { SizeSelector } from './SizeSelector';
 
@@ -25,7 +30,7 @@ export function ProductCard({ product }: ProductCardProps) {
   const closeDialog = useCallback(() => setIsOrdering(false), []);
 
   const sendOrder = useCallback(
-    (customer: { customerName: string; address: string }) => {
+    (customer: CustomerDetails) => {
       const details: OrderDetails = {
         productName: product.name,
         size: variant.size,
