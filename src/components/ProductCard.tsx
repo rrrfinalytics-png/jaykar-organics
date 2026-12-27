@@ -1,10 +1,14 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import type { CSSProperties } from 'react';
 import type { Product } from '../types';
-import { formatPrice } from '../utils/format';
-import { buildProductOrderLink } from '../utils/whatsapp';
-import { SizeSelector } from './SizeSelector';
 import { assetUrl } from '../utils/assets';
+import { formatPrice } from '../utils/format';
+import { buildOrderMessage, buildWhatsAppLink, type OrderDetails } from '../utils/whatsapp';
+import { OrderDialog } from './OrderDialog';
+import { SizeSelector } from './SizeSelector';
+
+const MIN_QUANTITY = 1;
+const MAX_QUANTITY = 20;
 
 interface ProductCardProps {
   product: Product;
@@ -12,12 +16,32 @@ interface ProductCardProps {
 
 export function ProductCard({ product }: ProductCardProps) {
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const [quantity, setQuantity] = useState(MIN_QUANTITY);
+  const [isOrdering, setIsOrdering] = useState(false);
+
   const variant = product.variants[selectedIndex];
+  const total = variant.price * quantity;
+
+  const closeDialog = useCallback(() => setIsOrdering(false), []);
+
+  const sendOrder = useCallback(
+    (customer: { customerName: string; address: string }) => {
+      const details: OrderDetails = {
+        productName: product.name,
+        size: variant.size,
+        unitPrice: variant.price,
+        quantity,
+        ...customer,
+      };
+      window.open(buildWhatsAppLink(buildOrderMessage(details)), '_blank', 'noopener,noreferrer');
+      setIsOrdering(false);
+    },
+    [product.name, variant.size, variant.price, quantity],
+  );
 
   return (
     <article className="product" style={{ '--accent': product.accent } as CSSProperties}>
       <div className="product__image">
-        {/* key forces the image to re-mount so the fade-in plays on every size change */}
         <img
           key={variant.image}
           src={assetUrl(variant.image)}
@@ -39,23 +63,65 @@ export function ProductCard({ product }: ProductCardProps) {
           onSelect={setSelectedIndex}
         />
 
-        <p className="product__price">{formatPrice(variant.price)}</p>
+        {variant.inStock && (
+          <div className="quantity">
+            <span className="quantity__label" id={`qty-${product.id}`}>Quantity</span>
+            <div className="stepper" role="group" aria-labelledby={`qty-${product.id}`}>
+              <button
+                type="button"
+                onClick={() => setQuantity((q) => Math.max(MIN_QUANTITY, q - 1))}
+                disabled={quantity <= MIN_QUANTITY}
+                aria-label="Decrease quantity"
+              >
+                −
+              </button>
+              <output aria-live="polite">{quantity}</output>
+              <button
+                type="button"
+                onClick={() => setQuantity((q) => Math.min(MAX_QUANTITY, q + 1))}
+                disabled={quantity >= MAX_QUANTITY}
+                aria-label="Increase quantity"
+              >
+                +
+              </button>
+            </div>
+          </div>
+        )}
+
+        <div className="product__pricing">
+          <p className="product__price">{formatPrice(total)}</p>
+          <p className="product__unit">
+            {quantity > 1
+              ? `${quantity} × ${formatPrice(variant.price)}`
+              : `${formatPrice(variant.price)} per bottle`}
+          </p>
+        </div>
 
         {variant.inStock ? (
-          <a
+          <button
+            type="button"
             className="button button--primary"
-            href={buildProductOrderLink(product.name, variant.size, variant.price)}
-            target="_blank"
-            rel="noopener noreferrer"
+            onClick={() => setIsOrdering(true)}
           >
             Order on WhatsApp
-          </a>
+          </button>
         ) : (
           <button type="button" className="button" disabled>
             Sold Out
           </button>
         )}
       </div>
+
+      {isOrdering && (
+        <OrderDialog
+          productName={product.name}
+          size={variant.size}
+          quantity={quantity}
+          total={total}
+          onConfirm={sendOrder}
+          onClose={closeDialog}
+        />
+      )}
     </article>
   );
 }
