@@ -10,5 +10,7 @@ export interface Product {
   name: string;
   description: string;
   category: string;
+  /** Soft background colour behind the bottle, e.g. "#f6e7c1" */
+  accent: string;
   variants: ProductVariant[];
 }

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import type { CSSProperties } from 'react';
 import type { Product } from '../types';
 import { formatPrice } from '../utils/format';
 import { buildProductOrderLink } from '../utils/whatsapp';
@@ -13,12 +14,15 @@ export function ProductCard({ product }: ProductCardProps) {
   const variant = product.variants[selectedIndex];
 
   return (
-    <article className="product">
+    <article className="product" style={{ '--accent': product.accent } as CSSProperties}>
       <div className="product__image">
+        {/* key forces the image to re-mount so the fade-in plays on every size change */}
         <img
+          key={variant.image}
           src={variant.image}
           alt={`${product.name}, ${variant.size} bottle`}
           loading="lazy"
+          className="product__bottle"
         />
         {!variant.inStock && <span className="sold-out-badge">Sold Out</span>}
       </div>
