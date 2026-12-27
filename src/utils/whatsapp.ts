@@ -1,17 +1,27 @@
 import { siteConfig } from '../config';
 import { formatPrice } from './format';
 
-export interface OrderDetails {
+export interface CustomerDetails {
+  customerName: string;
+  addressLine1: string;
+  addressLine2: string;
+  city: string;
+  state: string;
+  pincode: string;
+}
+
+export interface OrderDetails extends CustomerDetails {
   productName: string;
   size: string;
   unitPrice: number;
   quantity: number;
-  customerName: string;
-  address: string;
 }
 
 export function buildOrderMessage(details: OrderDetails): string {
   const total = details.unitPrice * details.quantity;
+
+  const addressLines = [details.addressLine1, details.addressLine2]
+    .filter((line) => line.trim() !== '');
 
   return [
     'Hi, I would like to place an order with JayKar Organics.',
@@ -23,7 +33,11 @@ export function buildOrderMessage(details: OrderDetails): string {
     `Total: ${formatPrice(total)}`,
     '',
     `Name: ${details.customerName}`,
-    `Delivery address: ${details.address}`,
+    `Address: ${addressLines[0]}`,
+    ...addressLines.slice(1),
+    `City: ${details.city}`,
+    `State: ${details.state}`,
+    `Pincode: ${details.pincode}`,
   ].join('\n');
 }
 
