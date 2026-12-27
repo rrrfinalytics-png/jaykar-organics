@@ -6,5 +6,5 @@ export const siteConfig = {
   whatsappNumber: '918019213041',
   phone: '+91 80192 13041',
   email: 'swathidadi@gmail.com',
-  city: 'YHyderabad, Telangana, India',
+  city: 'Hyderabad, Telangana, India',
 };
