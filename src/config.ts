@@ -7,6 +7,11 @@ export const siteConfig = {
     phone: '+91 80192 13041',
     email: 'swathidadi@gmail.com',
     city: 'Hyderabad, Telangana, India',
+    // Social media links. Leave a value empty ('') to hide that link.
+    socials: {
+        instagram: 'https://www.instagram.com/swathikarrid/',
+        facebook: 'https://www.facebook.com/swathikarriid/',
+    },
     // Logo file, placed in the public/images folder. Until it is added, a text wordmark is shown.
     logoPath: 'images/jaykar-logo.png',
 };

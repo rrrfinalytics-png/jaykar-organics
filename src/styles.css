@@ -880,3 +880,22 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Footer social links */
+.footer__social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.footer__social a {
+  color: var(--on-dark);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.footer__social a:hover {
+  color: var(--gold-light);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
