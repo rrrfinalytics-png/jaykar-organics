@@ -4,6 +4,7 @@ import type { Product } from '../types';
 import { formatPrice } from '../utils/format';
 import { buildProductOrderLink } from '../utils/whatsapp';
 import { SizeSelector } from './SizeSelector';
+import { assetUrl } from '../utils/assets';
 
 interface ProductCardProps {
   product: Product;
@@ -19,7 +20,7 @@ export function ProductCard({ product }: ProductCardProps) {
         {/* key forces the image to re-mount so the fade-in plays on every size change */}
         <img
           key={variant.image}
-          src={variant.image}
+          src={assetUrl(variant.image)}
           alt={`${product.name}, ${variant.size} bottle`}
           loading="lazy"
           className="product__bottle"
