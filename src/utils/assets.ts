@@ -1,3 +1,5 @@
-// Adds the site's base path (e.g. /jaykar-organics/) to asset paths.
+import { assetBase } from '../config';
+
+// Adds the site's base path to asset paths, e.g. /images/x.jpg becomes /jaykar-organics/images/x.jpg
 export const assetUrl = (path: string): string =>
-  `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`;
+    `${assetBase}${path.replace(/^\//, '')}`;

@@ -8,3 +8,5 @@ export const siteConfig = {
     email: 'swathidadi@gmail.com',
     city: 'Hyderabad, Telangana, India',
 };
+// Must match the base in vite.config.ts. Change this if the repo name changes.
+export const assetBase = '/jaykar-organics/';
