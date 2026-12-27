@@ -1,0 +1,56 @@
+import { useState } from 'react';
+import type { Product } from '../types';
+import { formatPrice } from '../utils/format';
+import { buildProductOrderLink } from '../utils/whatsapp';
+import { SizeSelector } from './SizeSelector';
+
+interface ProductCardProps {
+  product: Product;
+}
+
+export function ProductCard({ product }: ProductCardProps) {
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const variant = product.variants[selectedIndex];
+
+  return (
+    <article className="product">
+      <div className="product__image">
+        <img
+          src={variant.image}
+          alt={`${product.name}, ${variant.size} bottle`}
+          loading="lazy"
+        />
+        {!variant.inStock && <span className="sold-out-badge">Sold Out</span>}
+      </div>
+
+      <div className="product__body">
+        <p className="product__category">{product.category}</p>
+        <h3 className="product__name">{product.name}</h3>
+        <p className="product__description">{product.description}</p>
+
+        <SizeSelector
+          variants={product.variants}
+          selectedIndex={selectedIndex}
+          onSelect={setSelectedIndex}
+        />
+
+        <p className="product__price">{formatPrice(variant.price)}</p>
+
+        {variant.inStock ? (
+          <a
+            className="button button--primary"
+            href={buildProductOrderLink(product.name, variant.size, variant.price)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Order on WhatsApp
+          </a>
+        ) : (
+          <button type="button" className="button" disabled>
+            Sold Out
+          </button>
+        )}
+      </div>
+    </article>
+  );
+}

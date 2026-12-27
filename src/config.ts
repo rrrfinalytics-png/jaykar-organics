@@ -1,0 +1,10 @@
+// Edit these values for your business. Nothing else needs changing for contact details.
+export const siteConfig = {
+  brandName: 'JayKar Organics',
+  tagline: 'Bioenzyme-based solutions for a cleaner home, a healthier farm and a lighter footprint.',
+  // WhatsApp number with country code, digits only. Example for India: 919876543210
+  whatsappNumber: '918019213041',
+  phone: '+91 80192 13041',
+  email: 'swathidadi@gmail.com',
+  city: 'YHyderabad, Telangana, India',
+};
