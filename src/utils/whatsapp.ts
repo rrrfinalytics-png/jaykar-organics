@@ -38,6 +38,8 @@ export function buildOrderMessage(details: OrderDetails): string {
     `City: ${details.city}`,
     `State: ${details.state}`,
     `Pincode: ${details.pincode}`,
+    '',
+    'Thank you.'
   ].join('\n');
 }
 
