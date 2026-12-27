@@ -1,11 +1,14 @@
 import { siteConfig } from '../config';
 import { buildWhatsAppLink } from '../utils/whatsapp';
+import { Logo } from './Logo';
 
 export function Navbar() {
   return (
     <header className="navbar">
       <div className="container navbar__inner">
-        <a href="#top" className="navbar__brand">{siteConfig.brandName}</a>
+        <a href="#top" className="navbar__brand" aria-label={`${siteConfig.brandName}, back to top`}>
+          <Logo />
+        </a>
         <nav className="navbar__links" aria-label="Main">
           <a href="#products">Products</a>
           <a href="#about">About</a>

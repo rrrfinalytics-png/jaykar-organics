@@ -9,7 +9,7 @@ export const products: Product[] = [
     name: 'Bioenzyme Floor Cleaner',
     category: 'Home cleaning',
     description: 'A plant-based floor cleaner that breaks down grime and odour without harsh chemicals.',
-    accent: '#f6e7c1',
+    accent: '#EAE0C0',
     variants: [
       { size: '500 ml', price: 250, image: '/images/floor-cleaner-500ml.jpg', inStock: true },
       { size: '1 L', price: 450, image: '/images/floor-cleaner-1l.jpg', inStock: true },
@@ -21,7 +21,7 @@ export const products: Product[] = [
     name: 'Bioenzyme Farm Liquid',
     category: 'Farm care',
     description: 'A fermented bioenzyme liquid for soil health and plant growth. Dilute before use.',
-    accent: '#dcebd3',
+    accent: '#DCE3C4',
     variants: [
       { size: '1 L', price: 380, image: '/images/farm-liquid-1l.jpg', inStock: true },
       { size: '5 L', price: 1600, image: '/images/farm-liquid-5l.jpg', inStock: true },
@@ -32,7 +32,7 @@ export const products: Product[] = [
     name: 'Soaps',
     category: 'Personal care',
     description: 'Description coming soon.',
-    accent: '#dff0ee',
+    accent: '#E6E9D6',
     variants: [
       { size: '100 g', price: 120, image: '/images/soap-100g.jpg', inStock: true },
     ],
@@ -42,7 +42,7 @@ export const products: Product[] = [
     name: 'Moisturizers',
     category: 'Personal care',
     description: 'Description coming soon.',
-    accent: '#f3e3ea',
+    accent: '#EFE3CF',
     variants: [
       { size: '100 ml', price: 300, image: '/images/moisturizer-100ml.jpg', inStock: true },
     ],
@@ -52,7 +52,7 @@ export const products: Product[] = [
     name: 'Lip Balm',
     category: 'Personal care',
     description: 'Description coming soon.',
-    accent: '#f8dcd0',
+    accent: '#EBD9C4',
     variants: [
       { size: '10 g', price: 150, image: '/images/lip-balm-10g.jpg', inStock: true },
     ],
@@ -62,7 +62,7 @@ export const products: Product[] = [
     name: 'Bathroom Cleaner',
     category: 'Home cleaning',
     description: 'Description coming soon.',
-    accent: '#dfe6f2',
+    accent: '#DFE4D3',
     variants: [
       { size: '500 ml', price: 220, image: '/images/bathroom-cleaner-500ml.jpg', inStock: true },
     ],
@@ -72,7 +72,7 @@ export const products: Product[] = [
     name: 'Dish Washing Liquid',
     category: 'Home cleaning',
     description: 'Description coming soon.',
-    accent: '#e9e4f6',
+    accent: '#E9E2CC',
     variants: [
       { size: '500 ml', price: 180, image: '/images/dish-wash-500ml.jpg', inStock: true },
     ],
@@ -82,7 +82,7 @@ export const products: Product[] = [
     name: 'Nutrified Compost',
     category: 'Farm care',
     description: 'Description coming soon.',
-    accent: '#e8dcc8',
+    accent: '#E2D6BD',
     variants: [
       { size: '1 kg', price: 200, image: '/images/nutrified-compost-1kg.jpg', inStock: true },
     ],

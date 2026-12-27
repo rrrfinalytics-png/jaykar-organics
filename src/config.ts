@@ -7,6 +7,8 @@ export const siteConfig = {
     phone: '+91 80192 13041',
     email: 'swathidadi@gmail.com',
     city: 'Hyderabad, Telangana, India',
+    // Logo file, placed in the public/images folder. Until it is added, a text wordmark is shown.
+    logoPath: 'images/jaykar-logo.png',
 };
 // Must match the base in vite.config.ts. Change this if the repo name changes.
 export const assetBase = '/jaykar-organics/';

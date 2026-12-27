@@ -1,10 +1,10 @@
-import { siteConfig } from '../config';
+import { Logo } from './Logo';
 
 export function Footer() {
   return (
     <footer className="footer">
       <div className="container footer__inner">
-        <p>{siteConfig.brandName}</p>
+        <Logo />
         <p>© {new Date().getFullYear()} All rights reserved.</p>
       </div>
     </footer>
